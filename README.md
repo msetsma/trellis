@@ -28,8 +28,11 @@ The work was in Python, Rust, and TypeScript. It included document parsing,
 desktop apps, hardware protocols, a compiler, and tools for the agents
 themselves. Some of it was new code, and some was a large refactor of old code.
 
-The talks and the work of other engineers also shaped these opinions. See
-[People I learned from](#people-i-learned-from).
+The talks and the work of other engineers also shaped these opinions:
+
+- **Ben Holmes**: the talk "Your AI Agent Is Hiding Its Mistakes From You".
+- **[poteto](https://x.com/poteto)**: [pstack](https://github.com/cursor/plugins/tree/main/pstack),
+  the source of my agent skills.
 
 ## Trellis project layout
 
@@ -42,12 +45,6 @@ The talks and the work of other engineers also shaped these opinions. See
 | [`skills/`](skills/) | A template for agent skills. |
 | [`guards/`](guards/) | My linter configs, and a place for opinionated ast-grep rules. |
 | [`verify/`](verify/) | A checklist, and one command that runs all checks. |
-
-## People I learned from
-
-- **Ben Holmes**: the talk "Your AI Agent Is Hiding Its Mistakes From You".
-- **[poteto](https://x.com/poteto)**: [pstack](https://github.com/cursor/plugins/tree/main/pstack),
-  the source of my agent skills.
 
 ## License
 
