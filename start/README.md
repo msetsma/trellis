@@ -10,7 +10,7 @@ This loop is for one agent that does one task at a time. Start with this.
 
 ```mermaid
 flowchart LR
-    New["New task"] --> Plan --> Approve["You approve"] --> Build --> PR["Pull request"] --> Review["You review"] --> Merge["Merge PR"]
+    New["New task"] --> Plan --> Build --> PR["Pull request"] --> Review["Review"] --> Merge["Merge PR"]
     Review -- "needs changes" --> Build
     Merge --> New
 ```
