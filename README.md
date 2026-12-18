@@ -17,22 +17,21 @@ but I also use other agents.
 
 | Your situation | Go to |
 | --- | --- |
-| You are new to coding agents. | [`start/`](start/): paste one prompt. Install nothing. |
-| You use agents and want more structure. | [Install Trellis](#install-trellis) |
+| You are new to coding agents. | [`start/`](start/): paste two prompts. The agent does the setup. |
+| You use agents and want more structure. | [`guards/`](guards/) and [`verify/`](verify/): linters and checks |
 | You want agents to do most of the work. | [`factory/`](factory/): the software factory |
 
 ## Layout
 
 | Folder | Contents |
 | --- | --- |
-| [`start/`](start/) | One prompt that gives a beginner a basic setup. |
+| [`start/`](start/) | Two prompts that set up Git, pull requests, and the project files. Also the template for those files. |
 | [`factory/`](factory/) | The software factory. |
 | [`principles/`](principles/) | Draft opinions about how to build software with agents. |
 | [`agents/`](agents/) | The `AGENTS.md` template, and adapters for specific agents. |
 | [`skills/`](skills/) | A template for agent skills. |
 | [`guards/`](guards/) | My linter configs, and a place for opinionated ast-grep rules. |
 | [`verify/`](verify/) | A checklist, and one command that runs all checks. |
-
 
 ## My stack
 
@@ -57,3 +56,7 @@ These are the tools that I use now. You do not need the same tools.
   ai-garden loop comes from this talk.
 - **[poteto](https://x.com/poteto)**: [pstack](https://github.com/cursor/plugins/tree/main/pstack),
   the source of my agent skills.
+
+## License
+
+[MIT](LICENSE)

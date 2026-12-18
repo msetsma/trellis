@@ -2,10 +2,10 @@
 
 These are things that I want to add or look into.
 
-## Before I publish the repo
+## Finish the first version
 
-- [ ] Rename the folder to `trellis`. Create the Git repo.
-- [ ] Select a license.
+- [ ] Rename my local folder to `trellis`.
+- [ ] Test the two prompts in [`start/`](start/) on a new project.
 - [ ] Read the draft [principles](principles/). Keep, change, or delete each one.
 - [ ] Make sure that the stack table in the [README](README.md) is correct.
 
