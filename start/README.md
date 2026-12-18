@@ -1,100 +1,44 @@
 # Start here
 
-This page is for people who are new to coding agents but familiar with development and code. 
-The goal is 60% of the result for 10% of the effort.
-
+The goal is 60% of the result for 10% of the effort... a good starting point.
 You do not need hooks, type checks, skills or other fancy things.
 
 ## Before you start
 
-You need:
+You need a local project folder, a coding agent, and a
+[GitHub](https://github.com/) account. The agent sets up the other things.
 
-- A project folder and a coding agent.
-- A [GitHub](https://github.com/) account.
-- [Git](https://git-scm.com/downloads), with your name and email set.
-- The [GitHub CLI](https://cli.github.com/) (`gh`), signed in.
+## 1. Set up Git and pull requests
 
-Set your name and email, and sign in. You do this one time on each computer:
-
-```sh
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-gh auth login
-gh auth setup-git
-```
-
-Sign in yourself. Do not give a password or a token to the agent. To check that
-you are ready, run `git --version` and `gh auth status`.
-
-> [!IMPORTANT]
-> On a free personal account, GitHub protects `main` only in public
-> repositories. For a private repository, you need GitHub Pro.
-
-## 1. Set up Git and protect main
-
-Agents change many files quickly. With Git you can see each change and undo it.
-With a protected `main`, nothing gets in without a pull request.
+With Git you can see and undo each change that an agent makes. With a protected
+`main`, each change needs a pull request.
 
 Open your agent in your project folder and paste this prompt:
 
 ```text
-Set up Git and GitHub for this project. Do not change my code. If a step is
-already done, skip it. If a step fails, stop and tell me.
+Set up Git, GitHub and pull requests for this project. Skip what is already
+done. Do not change my code.
 
-1. Check that git and gh are installed, that git has my name and email, and that
-   "gh auth status" shows that I am signed in. If not, tell me what to run. Do
-   not ask me for a password or a token.
-2. If this folder is not a Git repository, create one with the branch "main". If
-   it is one, keep its history and its default branch.
-3. Add a .gitignore for this project if there is none. Look for passwords, keys
-   and .env files. They must not be in a commit.
-4. If there are no commits, show me the files for the first commit and wait for
-   my approval. If the folder is empty, use a short README.md.
-5. If there is no GitHub repository, ask me for the name, and if it must be
-   public or private. Tell me that a free personal account can protect main only
-   in a public repository. Then create it and push the default branch.
-6. Show me the existing rulesets: gh api repos/{owner}/{repo}/rulesets
-   If none protects the default branch, save this JSON in a temporary file
-   outside the project:
-
-{
-  "name": "Protect main",
-  "target": "branch",
-  "enforcement": "active",
-  "conditions": {
-    "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] }
-  },
-  "rules": [
-    { "type": "deletion" },
-    { "type": "non_fast_forward" },
-    {
-      "type": "pull_request",
-      "parameters": {
-        "required_approving_review_count": 0,
-        "dismiss_stale_reviews_on_push": false,
-        "require_code_owner_review": false,
-        "require_last_push_approval": false,
-        "required_review_thread_resolution": false
-      }
-    }
-  ]
-}
-
-   Then run:
-   gh api --method POST repos/{owner}/{repo}/rulesets --input <the file>
-   If GitHub says that I must upgrade, do not make the repository public. Give
-   me the options and wait.
-7. Read the rules for the default branch from GitHub and show them to me:
-   gh api repos/{owner}/{repo}/rules/branches/<default branch>
-   Do not test them with a push to the default branch.
-
-When you finish, show me the link to the repository and what you changed.
+1. Make sure that git and the GitHub CLI (gh) are installed, that git has my name
+   and email, and that gh is signed in. Ask before you install anything. I sign
+   in myself with "gh auth login". Never ask for a password or a token.
+2. Create the Git repository and a .gitignore if there is none. Keep passwords,
+   keys and .env files out of Git. Show me the files before the first commit.
+3. Create the GitHub repository if there is none. Ask me for the name, and public
+   or private. A free personal account can protect only public repositories.
+   Push the default branch.
+4. Protect the default branch, if no ruleset does. Download
+   https://raw.githubusercontent.com/msetsma/trellis/main/start/protect-main.json
+   to a temporary folder and show it to me. Then run:
+   gh api --method POST repos/{owner}/{repo}/rulesets --input protect-main.json
+   If GitHub refuses, give me the options. Do not make the repository public.
+5. Show me the active rules: gh api repos/{owner}/{repo}/rules/branches/<branch>
 ```
 
-The rules block direct pushes, force pushes, and deletion of `main`. They apply
-to you and to the agent. They do not require an approval, because GitHub does
-not let you approve your own pull request. If you work with a team, change
-`required_approving_review_count` to `1`.
+[`protect-main.json`](protect-main.json) blocks direct pushes, force pushes, and
+deletion, also for you. It requires no approval, because you cannot approve your
+own pull request on GitHub. For a team, set `required_approving_review_count` to
+`1`.
 
 ## 2. Set up the project files
 
