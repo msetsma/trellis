@@ -3,6 +3,25 @@
 The goal is 60% of the result for 10% of the effort... a good starting point.
 You do not need hooks, type checks, skills or other fancy things.
 
+## How it works
+
+You decide what to build and check the result. The agent does the work between.
+
+```mermaid
+flowchart LR
+    Idea --> Plan --> Approve["You approve"] --> Build["Build and test"] --> PR["Pull request"] --> Review["You review"] --> Merge
+    Review -- "needs changes" --> Build
+    Merge -- "next task" --> Plan
+```
+
+1. **Plan.** You give an idea. The agent divides it into small tasks.
+2. **Build.** You approve the plan for one task. The agent builds and tests it on
+   its own branch.
+3. **Review.** The agent opens a pull request. You look at it and ask for
+   changes, or merge it.
+4. **Repeat.** The files in `docs/` remember what is done and what is next, so
+   you can start each task in a new chat.
+
 ## Before you start
 
 You need a local project folder, a coding agent, and a
@@ -10,8 +29,8 @@ You need a local project folder, a coding agent, and a
 
 ## 1. Set up Git and pull requests
 
-With Git you can see and undo each change that an agent makes. With a protected
-`main`, each change needs a pull request.
+With Git you can see and undo each change that an agent makes. 
+With a protected `main`, each change needs a pull request.
 
 Open your agent in your project folder and paste this prompt:
 
@@ -37,8 +56,7 @@ done. Do not change my code.
 
 [`protect-main.json`](protect-main.json) blocks direct pushes, force pushes, and
 deletion, also for you. It requires no approval, because you cannot approve your
-own pull request on GitHub. For a team, set `required_approving_review_count` to
-`1`.
+own pull request on GitHub.
 
 ## 2. Set up the project files
 
