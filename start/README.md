@@ -9,8 +9,9 @@ You decide what to build and check the result. The agent does the work between.
 
 ```mermaid
 flowchart LR
-    Plan["Plan a task"] --> Approve["You approve"] --> Branch["Create branch"] --> Build["Build, test, commit"] --> PR["Open pull request"] --> Review["You review"] --> Merge["Merge into main"]
+    New["New task"] --> Plan --> Approve["You approve"] --> Build --> PR["Pull request"] --> Review["You review"] --> Merge["Merge PR"]
     Review -- "needs changes" --> Build
+    Merge --> New
 ```
 
 1. **Plan.** You give an idea. The agent divides it into small tasks, and shows
