@@ -26,7 +26,8 @@
 
 | Request | Do this |
 | --- | --- |
-| Start next | Take the "Now" task in `docs/PLAN.md`. If it is empty, move up the first task in "Next" that waits on nothing. Show your plan and wait for approval. Then create a branch. |
+| Make a plan | Ask the user one question at a time until the goal, the users, the first useful version, and what it does not do are clear. Give options and a recommendation. Then write the goal and the first tasks in `docs/PLAN.md`, other ideas in `docs/FEATURES.md`, and choices in `docs/DECISIONS.md`. Do not write code. |
+| Start next | Take the "Now" task in `docs/PLAN.md`. If it is empty, move up the first task in "Next" that waits on nothing. If there is no task, make a plan first. Show your plan and wait for approval. Then create a branch. |
 | Add a feature | Add it to "Ideas" in `docs/FEATURES.md`. Ask about what is not clear. Do not write code. |
 | Plan a feature | Ask about what is not clear. Divide it into tasks in `docs/PLAN.md`. Do not write code. |
 | Report a bug | Find the steps to see it again. Add it to `docs/BUGS.md`. Do not fix it. |

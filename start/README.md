@@ -107,13 +107,31 @@ request into main.
 You can also copy the files in [`template/`](template/) yourself. Then use the
 same prompt without step 2.
 
-## 3. Use these requests each day
+## 3. Make a clear plan
+
+Do not start to build if the plan is not clear. The agent will guess, and you
+will get the wrong thing quickly. Time that you spend here saves the most work
+later.
+
+Your plan is clear when you can answer these questions:
+
+- Who is it for, and what problem does it solve?
+- What is the smallest version that is useful?
+- What will it not do?
+- How will you know that the first task is done?
+
+If you cannot answer all of them, say `Make a plan`. The agent asks you questions
+and writes the answers in `docs/`. Read the result and correct it before you
+build.
+
+## 4. Use these requests each day
 
 `AGENTS.md` tells the agent what to do for each request. You do not need to name
 the files.
 
 | You want to | Say this |
 | --- | --- |
+| Make or change the plan | `Make a plan` |
 | Start work | `Start next` |
 | Add a feature | `Add a feature: <your idea>` |
 | Plan a feature | `Plan F1` |
@@ -123,7 +141,7 @@ the files.
 | Stop work and open a pull request | `Stop` |
 | Merge the pull request | `Merge` |
 
-## 4. Do these four things
+## 5. Do these four things
 
 1. Give the agent one small task at a time.
 2. Look at the result and the pull request yourself. Do not trust the word "done".
