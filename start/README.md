@@ -3,9 +3,10 @@
 The goal is 60% of the result for 10% of the effort... a good starting point.
 You do not need hooks, type checks, skills or other fancy things.
 
-## How it works
+## How it works: one agent
 
 You decide what to build and check the result. The agent does the work between.
+This loop is for one agent that does one task at a time. Start with this.
 
 ```mermaid
 flowchart LR
