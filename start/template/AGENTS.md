@@ -26,7 +26,7 @@
 
 | Request | Do this |
 | --- | --- |
-| Make a plan | Ask the user one question at a time until the goal, the users, the first useful version, and what it does not do are clear. Give options and a recommendation. Then write the goal and the first tasks in `docs/PLAN.md`, other ideas in `docs/FEATURES.md`, and choices in `docs/DECISIONS.md`. Do not write code. |
+| Make a plan | Read all the notes and documents that the user gives. Say where they do not agree. Ask the user one question at a time until the goal, the users, the first useful version, and what it does not do are clear. Give options and a recommendation. Show the plan and wait for approval. Then write the goal and the first tasks in `docs/PLAN.md`, other ideas in `docs/FEATURES.md`, and choices in `docs/DECISIONS.md`. Do not write code. |
 | Start next | Take the "Now" task in `docs/PLAN.md`. If it is empty, move up the first task in "Next" that waits on nothing. If there is no task, make a plan first. Show your plan and wait for approval. Then create a branch. |
 | Add a feature | Add it to "Ideas" in `docs/FEATURES.md`. Ask about what is not clear. Do not write code. |
 | Plan a feature | Ask about what is not clear. Divide it into tasks in `docs/PLAN.md`. Do not write code. |

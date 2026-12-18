@@ -120,9 +120,21 @@ Your plan is clear when you can answer these questions:
 - What will it not do?
 - How will you know that the first task is done?
 
-If you cannot answer all of them, say `Make a plan`. The agent asks you questions
-and writes the answers in `docs/`. Read the result and correct it before you
-build.
+If you cannot answer all of them, let the agent help you:
+
+1. Collect what you have: notes, documents, emails, screenshots, links, or old
+   chats. It does not need to be tidy.
+2. Put it in one folder outside the project, so that private files do not get
+   into Git.
+3. Paste this prompt:
+
+```text
+Make a plan from everything in <path to the folder>. Tell me what is missing and
+what does not agree. Ask me about it, then show me the plan for approval.
+```
+
+If you have no documents, say `Make a plan`. The agent starts with questions.
+Read the plan and correct it before you approve it.
 
 ## 4. Use these requests each day
 
