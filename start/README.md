@@ -35,7 +35,7 @@ You need a local project folder, a coding agent, and a
 
 ## 1. Set up Git and pull requests
 
-With Git you can see and undo each change that an agent makes. 
+With Git you can see and undo each change that an agent makes.
 With a protected `main`, each change needs a pull request.
 
 Open your agent in your project folder and paste this prompt:
@@ -48,14 +48,17 @@ done. Do not change my code.
    and email, and that gh is signed in. Ask before you install anything. I sign
    in myself with "gh auth login". Never ask for a password or a token.
 2. Create the Git repository and a .gitignore if there is none. Keep passwords,
-   keys and .env files out of Git. Show me the files before the first commit.
+   keys and .env files out of Git. If there are no commits, show me the files,
+   then make the first commit after I approve. Use "main" as the default branch.
+   If the project uses another name, ask me before you rename it.
 3. Create the GitHub repository if there is none. Ask me for the name, and public
    or private. A free personal account can protect only public repositories.
    Push the default branch.
-4. Protect the default branch, if no ruleset does. Download
+4. Check that the default branch requires pull requests, and blocks force pushes
+   and deletion. If a rule is missing, download
    https://raw.githubusercontent.com/msetsma/trellis/main/start/protect-main.json
    to a temporary folder and show it to me. Then run:
-   gh api --method POST repos/{owner}/{repo}/rulesets --input protect-main.json
+   gh api --method POST repos/{owner}/{repo}/rulesets --input <downloaded file>
    If GitHub refuses, give me the options. Do not make the repository public.
 5. Show me the active rules: gh api repos/{owner}/{repo}/rules/branches/<branch>
 ```
@@ -85,18 +88,20 @@ Open your agent in your project folder and paste this prompt:
 Set up this project with the Trellis starter files. Do not write code yet. Do
 not install anything yet.
 
-1. Create a branch from main for this setup. Do not commit to main.
+1. Create a branch from main for this setup. Do not commit to main. If the
+   default branch has another name, use that name here and in AGENTS.md.
 2. Copy all the files from this folder to the root folder of this project:
    https://github.com/msetsma/trellis/tree/main/start/template
    Keep the same folders. Download the exact files. Do not rewrite them.
 3. If a file exists, do not replace it. Show me the parts that are missing, and
    add them after I approve.
 4. Read AGENTS.md, the files in docs/, and the files in this project. Then ask me
-   about the project, one question at a time: what it does, who uses it, where
-   it is now, how to run, test and deploy it, and what the goal is.
-5. Replace each {{...}} placeholder. Keep the HTML comments: they show the format
-   of each entry. Put the first task in docs/PLAN.md. If you do not know a fact,
-   write "Unknown". Do not guess. Do not add general coding advice.
+   about the project, one question at a time: what it does, who uses it, and how
+   to run, test and deploy it.
+5. Replace each {{...}} placeholder, but do not change docs/PLAN.md. We make the
+   plan later. Keep the HTML comments: they show the format of each entry. If you
+   do not know a fact, write "Unknown". Do not guess. Do not add general coding
+   advice.
 6. If your tool does not read AGENTS.md or CLAUDE.md, also create the file that
    your tool reads. In that file, tell the tool to read AGENTS.md.
 
@@ -104,8 +109,7 @@ When you finish, show me what you changed. After I approve it, open a pull
 request into main.
 ```
 
-You can also copy the files in [`template/`](template/) yourself. Then use the
-same prompt without step 2.
+Review the pull request, then say `Merge`. Start a new chat for the plan.
 
 ## 3. Make a clear plan
 
@@ -120,7 +124,9 @@ Your plan is clear when you can answer these questions:
 - What will it not do?
 - How will you know that the first task is done?
 
-If you cannot answer all of them, let the agent help you:
+Say `Make a plan`. The agent asks you about what is not clear.
+
+If you already have notes or documents, give them to the agent:
 
 1. Collect what you have: notes, documents, emails, screenshots, links, or old
    chats. It does not need to be tidy.
@@ -133,30 +139,23 @@ Make a plan from everything in <path to the folder>. Tell me what is missing and
 what does not agree. Ask me about it, then show me the plan for approval.
 ```
 
-If you have no documents, say `Make a plan`. The agent starts with questions.
-Read the plan and correct it before you approve it.
+Read the plan and correct it before you approve it. Then review the pull request
+and say `Merge`.
 
 ## 4. Use these requests each day
 
 `AGENTS.md` tells the agent what to do for each request. You do not need to name
-the files.
+the files. Most days you need only two: say `Start next`, approve the plan,
+review the pull request, and say `Merge`.
 
 | You want to | Say this |
 | --- | --- |
 | Make or change the plan | `Make a plan` |
-| Start work | `Start next` |
+| Build the next task | `Start next` |
 | Add a feature | `Add a feature: <your idea>` |
 | Plan a feature | `Plan F1` |
 | Report a bug | `Report a bug: <what happened>` |
 | Fix a bug | `Fix B1` |
 | Record a decision | `Record a decision: <your choice and the reason>` |
-| Stop work and open a pull request | `Stop` |
+| Stop early and save the work | `Stop` |
 | Merge the pull request | `Merge` |
-
-## 5. Do these four things
-
-1. Give the agent one small task at a time.
-2. Look at the result and the pull request yourself. Do not trust the word "done".
-3. Use one branch and one pull request for each task. Start with one agent. Use
-   worktrees only when you have more than one agent at the same time.
-4. Start a new chat for each new task. The files in `docs/` keep the history.
