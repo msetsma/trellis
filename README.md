@@ -18,6 +18,19 @@ but I also use other agents.
 > **This repo is a work in progress. It is not ready to use.** Some parts are
 > missing or not tested, and anything can change without notice.
 
+## Where these opinions come from
+
+I formed most of these opinions in the last 90 days. In that time I used about
+22 billion tokens in 1,100 agent sessions, and those sessions started more than
+8,000 subagents.
+
+The work was in Python, Rust, and TypeScript. It included document parsing,
+desktop apps, hardware protocols, a compiler, and tools for the agents
+themselves. Some of it was new code, and some was a large refactor of old code.
+
+The talks and the work of other engineers also shaped these opinions. See
+[People I learned from](#people-i-learned-from).
+
 ## Trellis project layout
 
 | Folder | Contents |
