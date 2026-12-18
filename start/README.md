@@ -9,17 +9,21 @@ You decide what to build and check the result. The agent does the work between.
 
 ```mermaid
 flowchart LR
-    Idea --> Plan --> Approve["You approve"] --> Build["Build and test"] --> PR["Pull request"] --> Review["You review"] --> Merge
+    Plan["Plan a task"] --> Approve["You approve"] --> Branch["Create branch"] --> Build["Build, test, commit"] --> PR["Open pull request"] --> Review["You review"] --> Merge["Merge into main"]
     Review -- "needs changes" --> Build
-    Merge -- "next task" --> Plan
 ```
 
-1. **Plan.** You give an idea. The agent divides it into small tasks.
-2. **Build.** You approve the plan for one task. The agent builds and tests it on
-   its own branch.
-3. **Review.** The agent opens a pull request. You look at it and ask for
-   changes, or merge it.
-4. **Repeat.** The files in `docs/` remember what is done and what is next, so
+1. **Plan.** You give an idea. The agent divides it into small tasks, and shows
+   you a plan for the first one.
+2. **Branch.** You approve the plan. The agent creates a branch from `main`, so
+   `main` does not change while it works.
+3. **Build.** The agent builds and tests the task. Then it commits and pushes the
+   branch.
+4. **Review.** The agent opens a pull request. You look at the changes. If
+   something is wrong, the agent fixes it on the same branch.
+5. **Merge.** When you say so, the agent merges into `main` and deletes the
+   branch.
+6. **Repeat.** The files in `docs/` remember what is done and what is next, so
    you can start each task in a new chat.
 
 ## Before you start
