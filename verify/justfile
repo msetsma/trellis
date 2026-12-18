@@ -1,0 +1,45 @@
+# One command for all checks: just check
+# Copy this file to the root folder of your project.
+# Keep the languages that you use. Delete the other recipes.
+
+[windows]
+set shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
+
+# Show the available commands.
+default:
+    @just --list
+
+# Run all checks. Add or remove languages on this line.
+check: python spelling secrets
+
+python:
+    ruff format --check .
+    ruff check .
+    uvx ty check
+    uv run pytest
+
+typescript:
+    npx prettier --check .
+    npx eslint --max-warnings 0 .
+    npx tsc --noEmit
+    npm test
+
+rust:
+    cargo fmt --all --check
+    cargo clippy --all-targets -- -D warnings
+    cargo test
+
+go:
+    golangci-lint fmt --diff
+    golangci-lint run
+    go test ./...
+
+# Find spelling errors.
+spelling:
+    typos
+
+# Find passwords and keys. Use "git add" first, or new files are not checked.
+secrets:
+    gitleaks git --redact --no-banner
+    gitleaks git --staged --redact --no-banner
+    gitleaks git --pre-commit --redact --no-banner

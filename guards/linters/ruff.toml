@@ -1,0 +1,158 @@
+# Ruff configuration
+
+line-length = 120
+cache-dir = "~/.cache/ruff"
+show-fixes = true
+extend-exclude = ["build", "migrations"]
+
+# target-version is not set on purpose. Ruff reads requires-python from each
+# project, so one global config works for every Python version. A project without
+# requires-python is checked as Python 3.11, so set it in each project.
+
+# =============================================================================
+# LINTING
+# =============================================================================
+[lint]
+# Needed only for PLR1702 (see "Size and complexity"). Uncomment all three together.
+# preview = true
+# explicit-preview-rules = true
+
+select = [
+  # --- Bugs ---
+  "F",        # unused imports and variables, undefined names
+  "B",        # common traps, such as a list as a default argument
+  "PLE",      # code that is almost certainly wrong
+  "PLW",      # code that is probably wrong, such as a loop variable that is overwritten
+  "ASYNC",    # blocking calls in async code
+  "DTZ",      # datetimes without a timezone
+  "A",        # names that hide a builtin, such as list or type
+  "ISC",      # split strings that can hide a missing comma
+  "ARG",      # unused arguments (functions and methods are ignored below)
+  "FAST",     # outdated or broken FastAPI patterns
+  "NPY",      # old or removed NumPy calls
+  "RUF",      # Ruff's own mix of checks, such as unused noqa comments
+
+  # --- Errors and logging ---
+  "BLE",      # except Exception that hides errors
+  "TRY",      # raise Exception, or a try that does nothing useful
+  "RSE",      # extra brackets: raise ValueError()
+  "LOG",      # wrong use of the logging module
+  "G",        # f-strings and .format() in log calls
+  "T20",      # print() left in the code
+  "T10",      # debugger calls left in the code
+
+  # --- Security ---
+  "S",        # SQL injection, eval, unsafe XML, hardcoded passwords
+
+  # --- Simpler and newer code ---
+  "UP",       # old syntax that the project's Python version has replaced
+  "SIM",      # if, with and try blocks that can be shorter
+  "RET",      # unclear returns, and else after return
+  "PIE",      # code with no effect, such as a needless pass or range(0, n)
+  "C4",       # clumsy list, dict and set building
+  "PERF",     # slow loops
+  "FURB",     # shorter ways to use the standard library
+  "FLY",      # "".join() of fixed strings that can be an f-string
+  "PTH",      # os.path calls that can use pathlib
+
+  # --- Style and names ---
+  "E",        # basic style, such as two statements on one line
+  "W",        # whitespace and invalid escape sequences
+  "I",        # import order
+  "N",        # names: snake_case functions, CamelCase classes
+  "PLC",      # small cleanups, and imports inside functions
+  "SLF",      # use of the _private parts of another object
+  "FBT001",   # a True/False argument without its name: save(data, True)
+  "FBT002",   # the same, for an argument with a True/False default
+
+  # --- Types and suppressions ---
+  "ANN",      # missing type hints
+  "PYI",      # type hints that are not precise
+  "PGH",      # noqa or type: ignore without a rule code
+
+  # --- Size and complexity ---
+  "C90",      # too many paths through a function (limit: 10)
+  "PLR",      # too many returns (6), branches (12), statements (50), positional arguments (5)
+  # "PLR1702",  # too many nested blocks (limit: 5)
+
+  # --- Tests ---
+  "PT",       # pytest style
+]
+
+ignore = [
+  # --- The formatter handles these ---
+  "E501",     # long lines
+  "W291",     # spaces at the end of a line
+  "W293",     # spaces on a blank line
+
+  # --- Fine in my code ---
+  "ANN401",   # Any as a type: needed for values such as json.loads()
+  "ARG001",   # unused function argument: an API can require it
+  "ARG002",   # unused method argument: an API can require it
+  "DTZ007",   # strptime() without a timezone: fine for plain dates
+  "DTZ011",   # date.today(): fine in local scripts
+  "E731",     # a lambda with a name
+  "PERF203",  # try inside a loop: almost free since Python 3.11
+  "PTH123",   # open() instead of Path.open()
+  "S101",     # assert
+  "S104",     # binding to all network interfaces
+  "S311",     # random numbers that are not for security
+
+  # --- Too many false alarms ---
+  "PLR0913",  # total number of arguments: PLR0917 limits the positional ones
+  "PLR2004",  # numbers without a name
+  "S603",     # every subprocess call: S602 and S605 find the risky shell calls
+  "SIM300",   # reversed comparisons: wrong for asserts on CONSTANTS
+
+  # --- I do not like the suggested style ---
+  "SIM108",   # if/else on one line
+  "TRY003",   # no long messages in exceptions
+  "TRY300",   # return in an else block after try
+  "TRY301",   # no raise inside try
+  "TRY400",   # always log a traceback: expected errors do not need one
+]
+
+# Report these, but do not fix them automatically.
+unfixable = [
+  "F401",     # unused import
+  "F841",     # unused variable
+]
+
+[lint.per-file-ignores]
+# These files import names only to share them.
+"__init__.py" = ["F401", "F403"]
+
+# Tests can skip type hints, print, use fake paths and passwords, call local
+# URLs, use private names, take True/False arguments, and check several things
+# in one assert.
+"**/tests/**/*.py" = ["ANN", "ARG", "FBT", "PLC0415", "PT018", "S105", "S106", "S108", "S310", "S324", "S607", "SLF", "T20"]
+"**/test_*.py" = ["ANN", "ARG", "FBT", "PLC0415", "PT018", "S105", "S106", "S108", "S310", "S324", "S607", "SLF", "T20"]
+"conftest.py" = ["ANN", "ARG", "F401", "FBT", "PLC0415", "SLF"]
+
+[lint.isort]
+combine-as-imports = true
+lines-after-imports = 2
+split-on-trailing-comma = false  # must match skip-magic-trailing-comma below
+
+[lint.flake8-bugbear]
+# B008 bans function calls as default arguments. These are safe.
+extend-immutable-calls = [
+  "fastapi.Depends",
+  "fastapi.Query",
+  "fastapi.Path",
+  "fastapi.Body",
+  "fastapi.Header",
+  "fastapi.Cookie",
+  "fastapi.Form",
+  "fastapi.File",
+  "typer.Option",
+  "typer.Argument",
+]
+
+# =============================================================================
+# FORMATTING
+# =============================================================================
+[format]
+quote-style = "single"
+skip-magic-trailing-comma = true  # join short lists and calls onto one line
+docstring-code-format = true      # also format code examples in docstrings

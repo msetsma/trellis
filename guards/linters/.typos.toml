@@ -1,0 +1,4 @@
+# My typos config. I use the default rules.
+# If typos reports a correct word, add the word below. Example:
+# [default.extend-words]
+# ratatui = "ratatui"

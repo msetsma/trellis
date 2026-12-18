@@ -1,0 +1,3 @@
+# My golangci-lint config. I use the default linters.
+# Put changes to the default linters here.
+version: "2"

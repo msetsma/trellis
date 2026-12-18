@@ -1,0 +1,21 @@
+# {{PROJECT_NAME}}
+
+{{One paragraph: what this repo does and who uses it.}}
+
+## Commands
+- Install: `{{install}}`
+- Build: `{{build}}`
+- Test: `{{test}}`
+- Lint and type check: `{{lint}}`
+
+## Rules
+<!-- These are draft rules from Trellis. Delete the rules that you do not want. -->
+- Before you say that work is complete, test it. Show the evidence.
+- Make one change for one purpose. If the diff is more than 400 lines, stop and suggest how to divide it.
+- Write simple, explicit code. Handle errors.
+- Do not disable, skip, or weaken a test or a lint rule.
+- Ask before you add a dependency.
+
+## Layout
+- `{{src}}`: ...
+- `{{tests}}`: ...

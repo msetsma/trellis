@@ -1,0 +1,4 @@
+# My gitleaks config. I use the default rules.
+# Put false alarms and extra rules here.
+[extend]
+useDefault = true
