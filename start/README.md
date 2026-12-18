@@ -86,9 +86,9 @@ Set up this project with the Trellis starter files. Do not write code yet. Do
 not install anything yet.
 
 1. Create a branch from main for this setup. Do not commit to main.
-2. Clone https://github.com/msetsma/trellis into a temporary folder outside this
-   project. Copy everything in its start/template/ folder to the root folder of
-   this project. Then delete the temporary folder.
+2. Copy all the files from this folder to the root folder of this project:
+   https://github.com/msetsma/trellis/tree/main/start/template
+   Keep the same folders. Download the exact files. Do not rewrite them.
 3. If a file exists, do not replace it. Show me the parts that are missing, and
    add them after I approve.
 4. Read AGENTS.md, the files in docs/, and the files in this project. Then ask me
