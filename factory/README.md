@@ -15,4 +15,4 @@ and learn from them.
 | 2. Build | An agent does one task. Agents can do separate tasks at the same time. | [`agents/`](../agents/) |
 | 3. Check | Tools reject bad code before a person reads it. | [`guards/`](../guards/): linter configs |
 | 4. Review | A person reads a small diff and the evidence. | [`verify/checklist.md`](../verify/checklist.md) |
-| 5. Learn | Find errors that occur again. Change the setup. | The AI garden |
+| 5. Learn | Find errors that occur again. Change the setup. | Not decided yet |
