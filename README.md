@@ -25,6 +25,7 @@ but I also use other agents.
 | [`start/`](start/) | Two prompts that set up Git, pull requests, and the project files. Also the template for those files. |
 | [`factory/`](factory/) | The software factory and [external issue tracking](factory/external-issue-tracking.md). |
 | [`principles/`](principles/) | Draft opinions about how to build software with agents. |
+| [`lexicon/`](lexicon/) | Terms and concepts by area, so you can tell an agent exactly what you want. |
 | [`agents/`](agents/) | The `AGENTS.md` template, and adapters for specific agents. |
 | [`skills/`](skills/) | A template for agent skills. |
 | [`guards/`](guards/) | My linter configs, and a place for opinionated ast-grep rules. |
