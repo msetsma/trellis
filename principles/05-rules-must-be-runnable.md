@@ -2,12 +2,28 @@
 
 **Status.** Draft.
 
-**Opinion.** A principle without a guard, a skill, a check, or a template is only
-a note. A tool must be able to test each rule in this repo. CI must run the tests.
+**Opinion.** If a rule has a clear pass or fail answer, make the check
+deterministic. The same inputs should give the same answer every time.
+Build the check into the action so it runs even if the model never sees
+the skill or the instructions. Test the check in CI.
 
-**Why.** People and agents forget written rules. A rule that a tool runs will
-pass or fail.
+**Why.** Suppose an agent follows a rule 95% of the time. In 100 attempts,
+that's five misses on average. If one miss sends two agents to work on the
+same issue, you have to spot the duplicate work, compare the changes, and
+decide what to keep. The time you lose can wipe out the time you saved.
 
-**Enforced by.** Nothing yet. This repo does not have a CI workflow.
+Even a perfect reader can follow stale instructions. A command changes,
+but the old steps stay in a skill. Someone closes a bug, but the plan still
+lists it as open. That's how documents rot.
 
-**Exceptions.** Personal taste. Write it as text, and say that it is taste.
+**Example.** When starting work on an issue,
+have the tracker pick and claim a ready issue in one operation. If it returns
+no issue, the code that starts the task stops there.
+
+**Enforced by.** Trellis doesn't enforce this across projects. For each
+rule, ask what would stop the action if the agent skipped the instructions.
+If the answer is "nothing," the rule still depends on the agent.
+
+**Exceptions.** Use judgment where the answer depends on the goal. A tracker
+can check whether an issue has an owner. You decide whether the feature is
+worth building.
