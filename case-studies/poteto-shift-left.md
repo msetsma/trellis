@@ -25,20 +25,33 @@ triage, and audits. The Feature Engine builds and fixes. The Performance Engine
 works on build and runtime speed. She stays involved through the Coordinator,
 and four other people work in the Projects too.
 
+**Key:** purple with rounded corners is AI, blue is automated checks.
+
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 420, "rankSpacing": 36, "nodeSpacing": 36}}}%%
 flowchart TD
-    Task --> A[Builder A]
-    Task --> B[Builder B]
-    A --> R1[Reviewer 1]
-    A --> R2[Reviewer 2]
+    Task(["<b>Task</b>"]) --> A("<b>Builder A</b>")
+    Task --> B("<b>Builder B</b>")
+    A --> R1("<b>Reviewer 1</b>")
+    A --> R2("<b>Reviewer 2</b>")
     B --> R1
     B --> R2
-    R1 --> Queue[Merge queue]
+    R1 --> Queue["<b>Merge queue</b><br/>Batches of 3 or fewer, core changes alone"]
     R2 --> Queue
-    Queue --> Gate{"Linux, macOS, and Windows pass?"}
-    Gate -->|Yes| Main[main]
-    Gate -->|No| Bisect[Find the bad change and send it back]
+    Queue --> Gate{"<b>All pass?</b><br/>Linux, macOS, Windows"}
+    Gate -->|Yes| Main(["<b>main</b>"])
+    Gate -->|No| Bisect["<b>Bisect</b><br/>Find the bad change"]
     Bisect -->|Good changes| Queue
+    Bisect -->|Bad change| Back["<b>Sent back</b>"]
+
+    classDef ai fill:#ddd6fe,stroke:#7c3aed,stroke-width:2px,color:#1f1147
+    classDef code fill:#bfdbfe,stroke:#2563eb,stroke-width:2px,color:#0b2559
+    classDef good fill:#bbf7d0,stroke:#16a34a,stroke-width:2px,color:#052e16
+    classDef bad fill:#fecaca,stroke:#dc2626,stroke-width:2px,color:#450a0a
+    class A,B,R1,R2 ai
+    class Queue,Gate,Bisect code
+    class Main good
+    class Back bad
 ```
 
 - **Blinded builders and reviewers.** Four independent models do the building
