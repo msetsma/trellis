@@ -29,7 +29,7 @@ but I also use other agents.
 | [`skills/`](skills/) | A template for agent skills. |
 | [`guards/`](guards/) | My linter configs, and a place for opinionated ast-grep rules. |
 | [`verify/`](verify/) | A checklist, and one command that runs all checks. |
-| [`case-studies/`](case-studies/) | How other engineers work with agents. First up: [poteto](case-studies/poteto-shift-left.md). |
+| [`case-studies/`](case-studies/) | How other engineers work with agents. So far: [poteto](case-studies/poteto-shift-left.md) and [Sergii Makarevych](case-studies/sermakarevich-llm-forest.md). |
 
 ## Where these opinions come from
 
